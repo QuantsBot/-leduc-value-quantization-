@@ -48,3 +48,18 @@ def test_fixed_oracle_cut_and_full_search_have_identical_upstream_cfv():
             assert cut[children, p].sum() == pytest.approx(direct[children, p].sum(), abs=1e-12)
     for s in cut_states(t):
         assert encode(s, np.ones((2, 3))).shape == (25,)
+
+
+def test_oracle_cfr_updates_match_direct_fixed_continuation():
+    from leducq.public import DepthCFR
+    from leducq.dataset import Teachers
+    full, cut = Tree("leduc"), Tree("leduc")
+    fixed = full.uniform()
+    full.active_infos = np.array([k[3] == 0 for k in full.keys])
+    teachers = Teachers(cut, fixed)
+    install_cut(cut, teachers.oracle(cut))
+    direct, oracle = DepthCFR(full, fixed), DepthCFR(cut, fixed)
+    for _ in range(20):
+        direct.step(); oracle.step()
+        assert np.allclose(direct.regret, oracle.regret, atol=1e-11)
+        assert np.allclose(direct.average_policy(), oracle.average_policy(), atol=1e-10)

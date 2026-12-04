@@ -4,7 +4,7 @@
 
 ## 現在の状態
 
-実験1・2のゲーム、CFR、Best Responseを実装。量子化実験は未実施。
+実験1〜7の初期パイプラインを実装し、段階ごとに検証・実行中。
 詳細は[実験記録](docs/progress.md)と[ゲーム仕様](docs/game_specification.md)を参照。
 
 ## 動作確認
@@ -21,6 +21,20 @@ python -m venv .venv
 
 結果は`results/baseline/<game>/`にCSV、グラフ、戦略・CFVのNPZ、環境情報として保存する。
 全ゲーム木を列挙する決定的な実装で、CFR自体には乱数を使用しない。
+
+## 教師データ・学習・量子化の再実行
+
+```powershell
+.venv/Scripts/python.exe -m leducq.dataset --mode fixed --samples 1000
+.venv/Scripts/python.exe -m leducq.dataset --mode equilibrium --samples 100 --teacher-iterations 1000
+.venv/Scripts/python.exe -m leducq.network artifacts/datasets/fixed_1000_seed42.npz --seeds 42 43 44 45 46
+.venv/Scripts/python.exe -m leducq.depth_baseline
+.venv/Scripts/python.exe -m leducq.compare artifacts/datasets/fixed_1000_seed42.npz --seeds 42 43 44 45 46 --iterations 100
+```
+
+保存したデータ・モデルは`artifacts/`、量子化候補の比較は`results/quantization_fixed/`。
+依存バージョンは`requirements-lock.txt`。CPU版PyTorchは公式CPU用indexから取得した。
+実装指示書の受領範囲は7-6の途中までで、それ以降の要件は未受領。
 
 ## 実験の順序
 

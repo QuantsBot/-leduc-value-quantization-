@@ -1,0 +1,38 @@
+{
+  "mode": "fixed",
+  "samples": 1000,
+  "seed": 42,
+  "teacher_iterations": null,
+  "cfv_scale": "absolute physical deal probability 1/120; own reach excluded",
+  "input": "25 dimensions; raw reaches, board, history, paid/10, player",
+  "policy_sha256": "18f69a59c6ed9a710bad92f51a2357a6b9bb77c6d50dbeffcfc9dbba3d054ffd",
+  "generation_seconds_including_quality_checks": 131.98832170000242,
+  "split_sizes": [
+    850,
+    74,
+    76
+  ],
+  "teacher_quality_checks": [
+    {
+      "sample": 0,
+      "delta_1000_5000_max_abs": 0.0007665711372126793,
+      "delta_5000_10000_max_abs": 9.58921337775448e-05
+    },
+    {
+      "sample": 1,
+      "delta_1000_5000_max_abs": 0.005016641981288629,
+      "delta_5000_10000_max_abs": 0.001680188884207623
+    },
+    {
+      "sample": 2,
+      "delta_1000_5000_max_abs": 0.00580470381338638,
+      "delta_5000_10000_max_abs": 0.003352033994523128
+    }
+  ],
+  "A_vs_B_mse_on_three_examples": [
+    0.008532986900346836,
+    0.0004347031690109695,
+    0.00040914816126283123
+  ],
+  "limitation": "Three convergence checks are diagnostics, not a certificate for all teacher labels."
+}

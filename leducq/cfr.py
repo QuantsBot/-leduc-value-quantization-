@@ -63,11 +63,13 @@ class Tree:
     def uniform(self):
         return self.mask / self.mask.sum(axis=1, keepdims=True)
 
-    def reach(self, policy):
+    def reach(self, policy, truncate=False):
         reach = np.ones((len(self.states), 2))
         for batch in self.batches:
             for p in (0, 1):
                 ids = batch[p]
+                if truncate:
+                    ids = ids[self.active_infos[self.info[ids]]]
                 for a in range(3):
                     ids_a = ids[self.valid[ids, a]] if a < self.valid.shape[1] else []
                     if len(ids_a):
@@ -108,7 +110,7 @@ class Tree:
             for p in (0, 1):
                 ids = batch[p]
                 if mode == "cfv" and self.leaf_evaluator is not None:
-                    ids = ids[~np.isin(ids, self.cut_ids)]
+                    ids = ids[self.active_infos[self.info[ids]]]
                 if not len(ids):
                     continue
                 q = v[self.children[ids]]
@@ -171,12 +173,13 @@ class CFR:
     def step(self):
         t = self.tree
         policy = self.current_policy()  # frozen for this entire iteration
-        reach = t.reach(policy)
+        reach = t.reach(policy, truncate=t.leaf_evaluator is not None)
         v = t.values(policy, self.mode, reach)
         action_cfv = np.zeros_like(self.regret)
         node_cfv = np.zeros_like(self.last_cfv)
         for p in (0, 1):
             ids = np.flatnonzero(t.player == p)
+            ids = ids[t.active_infos[t.info[ids]]]
             info = t.info[ids]
             weight = t.chance[ids] * reach[ids, 1-p] if self.mode == "ev" else np.ones(len(ids))
             node_cfv += np.bincount(info, weights=v[ids, p]*weight, minlength=len(t.keys))
