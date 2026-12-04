@@ -1,0 +1,158 @@
+{
+  "seed": 42,
+  "iterations": 100,
+  "budget": 12735,
+  "mse_bits": "16-16-8",
+  "strategy_bits": "16-8-8",
+  "original": 0.7885832871904234,
+  "replace_all": 0.5179857403833232,
+  "interventions": [
+    {
+      "board": "Q",
+      "history": [
+        1,
+        1
+      ],
+      "exploitability": 0.5482328168346762,
+      "reduction": 0.2403504703557472
+    },
+    {
+      "board": "K",
+      "history": [
+        1,
+        1
+      ],
+      "exploitability": 0.5305636961144562,
+      "reduction": 0.25801959107596717
+    },
+    {
+      "board": "Q",
+      "history": [
+        1,
+        2,
+        1
+      ],
+      "exploitability": 0.8113810102824977,
+      "reduction": -0.022797723092074285
+    },
+    {
+      "board": "K",
+      "history": [
+        1,
+        2,
+        1
+      ],
+      "exploitability": 0.5256408741724587,
+      "reduction": 0.2629424130179646
+    },
+    {
+      "board": "Q",
+      "history": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "exploitability": 0.5273254927859575,
+      "reduction": 0.26125779440446584
+    },
+    {
+      "board": "K",
+      "history": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "exploitability": 0.5647060647585382,
+      "reduction": 0.22387722243188513
+    },
+    {
+      "board": "Q",
+      "history": [
+        2,
+        1
+      ],
+      "exploitability": 0.737759831514817,
+      "reduction": 0.05082345567560631
+    },
+    {
+      "board": "K",
+      "history": [
+        2,
+        1
+      ],
+      "exploitability": 0.8002100254266847,
+      "reduction": -0.01162673823626137
+    },
+    {
+      "board": "Q",
+      "history": [
+        2,
+        2,
+        1
+      ],
+      "exploitability": 0.8297136302489437,
+      "reduction": -0.04113034305852037
+    },
+    {
+      "board": "K",
+      "history": [
+        2,
+        2,
+        1
+      ],
+      "exploitability": 0.8658005237003612,
+      "reduction": -0.07721723650993784
+    },
+    {
+      "board": "J",
+      "history": [
+        1,
+        1
+      ],
+      "exploitability": 0.5564988571086041,
+      "reduction": 0.23208443008181923
+    },
+    {
+      "board": "J",
+      "history": [
+        1,
+        2,
+        1
+      ],
+      "exploitability": 0.7694741379892818,
+      "reduction": 0.019109149201141595
+    },
+    {
+      "board": "J",
+      "history": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "exploitability": 0.8457810097849837,
+      "reduction": -0.05719772259456035
+    },
+    {
+      "board": "J",
+      "history": [
+        2,
+        1
+      ],
+      "exploitability": 0.8453385672236295,
+      "reduction": -0.05675528003320618
+    },
+    {
+      "board": "J",
+      "history": [
+        2,
+        2,
+        1
+      ],
+      "exploitability": 0.6608471976860946,
+      "reduction": 0.1277360895043288
+    }
+  ]
+}
