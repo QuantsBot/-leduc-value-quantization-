@@ -1,0 +1,264 @@
+{
+  "seed": 42,
+  "scan_seconds": 69.5110679999998,
+  "selections": [
+    {
+      "budget_bytes": 3615,
+      "objective": "validation_mse",
+      "bits": "4-4-4",
+      "validation_mse": 0.003944392316043377,
+      "weight_payload_bytes": 3040,
+      "bias_and_scale_bytes": 548,
+      "metadata_bytes": 27,
+      "packed_payload_bytes": 3615,
+      "expected_value_p1": 0.25396839840463703,
+      "expected_value_p2": -0.25396839840463703,
+      "best_response_p1": 0.7735114956397731,
+      "best_response_p2": 1.8288756713219456,
+      "nash_conv": 2.6023871669617185,
+      "exploitability": 1.3011935834808592,
+      "strategy_seconds": 0.6556242000006023,
+      "max_action_probability_change_vs_fp32": 0.9741296518332454,
+      "max_regret_change_vs_fp32": 56.17045851323991,
+      "test": {
+        "mse": 0.003880028845742345,
+        "mae": 0.04928712546825409,
+        "max_abs": 0.21105265617370605,
+        "hand_mse": [
+          0.0023567466996610165,
+          0.00534574082121253,
+          0.001699864282272756,
+          0.0029446252156049013,
+          0.003926363307982683,
+          0.00700683519244194
+        ]
+      },
+      "saved": {
+        "weight_payload_bytes": 3040,
+        "bias_and_scale_bytes": 548,
+        "metadata_bytes": 27,
+        "packed_payload_bytes": 3615,
+        "npz_file_bytes": 6269,
+        "execution": "fake quantization: FP32 dequantized weights; no memory/speed claim"
+      }
+    },
+    {
+      "budget_bytes": 3615,
+      "objective": "exploitability",
+      "bits": "4-4-4",
+      "validation_mse": 0.003944392316043377,
+      "weight_payload_bytes": 3040,
+      "bias_and_scale_bytes": 548,
+      "metadata_bytes": 27,
+      "packed_payload_bytes": 3615,
+      "expected_value_p1": 0.25396839840463703,
+      "expected_value_p2": -0.25396839840463703,
+      "best_response_p1": 0.7735114956397731,
+      "best_response_p2": 1.8288756713219456,
+      "nash_conv": 2.6023871669617185,
+      "exploitability": 1.3011935834808592,
+      "strategy_seconds": 0.6556242000006023,
+      "max_action_probability_change_vs_fp32": 0.9741296518332454,
+      "max_regret_change_vs_fp32": 56.17045851323991,
+      "test": {
+        "mse": 0.003880028845742345,
+        "mae": 0.04928712546825409,
+        "max_abs": 0.21105265617370605,
+        "hand_mse": [
+          0.0023567466996610165,
+          0.00534574082121253,
+          0.001699864282272756,
+          0.0029446252156049013,
+          0.003926363307982683,
+          0.00700683519244194
+        ]
+      },
+      "saved": {
+        "weight_payload_bytes": 3040,
+        "bias_and_scale_bytes": 548,
+        "metadata_bytes": 27,
+        "packed_payload_bytes": 3615,
+        "npz_file_bytes": 6269,
+        "execution": "fake quantization: FP32 dequantized weights; no memory/speed claim"
+      }
+    },
+    {
+      "budget_bytes": 6655,
+      "objective": "validation_mse",
+      "bits": "8-8-8",
+      "validation_mse": 0.00041689357021823525,
+      "weight_payload_bytes": 6080,
+      "bias_and_scale_bytes": 548,
+      "metadata_bytes": 27,
+      "packed_payload_bytes": 6655,
+      "expected_value_p1": -0.11662956962201156,
+      "expected_value_p2": 0.11662956962201156,
+      "best_response_p1": 0.6977838720980042,
+      "best_response_p2": 0.41218022103990576,
+      "nash_conv": 1.10996409313791,
+      "exploitability": 0.554982046568955,
+      "strategy_seconds": 0.6496994000008272,
+      "max_action_probability_change_vs_fp32": 0.6346835062367567,
+      "max_regret_change_vs_fp32": 43.688975829300425,
+      "test": {
+        "mse": 0.0003977662418037653,
+        "mae": 0.01452704332768917,
+        "max_abs": 0.07825003564357758,
+        "hand_mse": [
+          0.00041266443440690637,
+          0.00047130079474300146,
+          0.00042769944411702454,
+          0.00040349739720113575,
+          0.0002816254855133593,
+          0.0003898099239449948
+        ]
+      },
+      "saved": {
+        "weight_payload_bytes": 6080,
+        "bias_and_scale_bytes": 548,
+        "metadata_bytes": 27,
+        "packed_payload_bytes": 6655,
+        "npz_file_bytes": 9309,
+        "execution": "fake quantization: FP32 dequantized weights; no memory/speed claim"
+      }
+    },
+    {
+      "budget_bytes": 6655,
+      "objective": "exploitability",
+      "bits": "8-8-8",
+      "validation_mse": 0.00041689357021823525,
+      "weight_payload_bytes": 6080,
+      "bias_and_scale_bytes": 548,
+      "metadata_bytes": 27,
+      "packed_payload_bytes": 6655,
+      "expected_value_p1": -0.11662956962201156,
+      "expected_value_p2": 0.11662956962201156,
+      "best_response_p1": 0.6977838720980042,
+      "best_response_p2": 0.41218022103990576,
+      "nash_conv": 1.10996409313791,
+      "exploitability": 0.554982046568955,
+      "strategy_seconds": 0.6496994000008272,
+      "max_action_probability_change_vs_fp32": 0.6346835062367567,
+      "max_regret_change_vs_fp32": 43.688975829300425,
+      "test": {
+        "mse": 0.0003977662418037653,
+        "mae": 0.01452704332768917,
+        "max_abs": 0.07825003564357758,
+        "hand_mse": [
+          0.00041266443440690637,
+          0.00047130079474300146,
+          0.00042769944411702454,
+          0.00040349739720113575,
+          0.0002816254855133593,
+          0.0003898099239449948
+        ]
+      },
+      "saved": {
+        "weight_payload_bytes": 6080,
+        "bias_and_scale_bytes": 548,
+        "metadata_bytes": 27,
+        "packed_payload_bytes": 6655,
+        "npz_file_bytes": 9309,
+        "execution": "fake quantization: FP32 dequantized weights; no memory/speed claim"
+      }
+    },
+    {
+      "budget_bytes": 12735,
+      "objective": "validation_mse",
+      "bits": "16-16-8",
+      "validation_mse": 0.0004138000076636672,
+      "weight_payload_bytes": 11776,
+      "bias_and_scale_bytes": 548,
+      "metadata_bytes": 27,
+      "packed_payload_bytes": 12351,
+      "expected_value_p1": -0.11002441929731105,
+      "expected_value_p2": 0.11002441929731105,
+      "best_response_p1": 0.7437824797342829,
+      "best_response_p2": 0.8333840946465638,
+      "nash_conv": 1.5771665743808467,
+      "exploitability": 0.7885832871904234,
+      "strategy_seconds": 1.0478449000002001,
+      "max_action_probability_change_vs_fp32": 0.3088537063475842,
+      "max_regret_change_vs_fp32": 11.560864948498619,
+      "test": {
+        "mse": 0.0003956237924285233,
+        "mae": 0.014500542543828487,
+        "max_abs": 0.0811687707901001,
+        "hand_mse": [
+          0.00039520813152194023,
+          0.0004882352368440479,
+          0.00039285238017328084,
+          0.00039727066177874804,
+          0.000296130427159369,
+          0.0004040460044052452
+        ]
+      },
+      "saved": {
+        "weight_payload_bytes": 11776,
+        "bias_and_scale_bytes": 548,
+        "metadata_bytes": 27,
+        "packed_payload_bytes": 12351,
+        "npz_file_bytes": 15005,
+        "execution": "fake quantization: FP32 dequantized weights; no memory/speed claim"
+      }
+    },
+    {
+      "budget_bytes": 12735,
+      "objective": "exploitability",
+      "bits": "16-8-8",
+      "validation_mse": 0.0004140256205573678,
+      "weight_payload_bytes": 7680,
+      "bias_and_scale_bytes": 548,
+      "metadata_bytes": 27,
+      "packed_payload_bytes": 8255,
+      "expected_value_p1": -0.11035301639040267,
+      "expected_value_p2": 0.11035301639040267,
+      "best_response_p1": 0.689094957903449,
+      "best_response_p2": 0.3468765228631975,
+      "nash_conv": 1.0359714807666465,
+      "exploitability": 0.5179857403833232,
+      "strategy_seconds": 0.909507799999119,
+      "max_action_probability_change_vs_fp32": 0.6313970096292709,
+      "max_regret_change_vs_fp32": 40.489439291849486,
+      "test": {
+        "mse": 0.0003934020933229476,
+        "mae": 0.01445444393903017,
+        "max_abs": 0.07842877507209778,
+        "hand_mse": [
+          0.00039438382373191416,
+          0.00047775142593309283,
+          0.00039762063533999026,
+          0.00040031629032455385,
+          0.0002913390635512769,
+          0.00039900135016068816
+        ]
+      },
+      "saved": {
+        "weight_payload_bytes": 7680,
+        "bias_and_scale_bytes": 548,
+        "metadata_bytes": 27,
+        "packed_payload_bytes": 8255,
+        "npz_file_bytes": 10909,
+        "execution": "fake quantization: FP32 dequantized weights; no memory/speed claim"
+      }
+    }
+  ],
+  "fp32": {
+    "bits": "32-32-32",
+    "validation_mse": 0.0004154248454142362,
+    "weight_payload_bytes": 24320,
+    "bias_and_scale_bytes": 536,
+    "metadata_bytes": 27,
+    "packed_payload_bytes": 24883,
+    "expected_value_p1": -0.10927230470417072,
+    "expected_value_p2": 0.10927230470417072,
+    "best_response_p1": 0.7407957864603166,
+    "best_response_p2": 0.6666398004386634,
+    "nash_conv": 1.40743558689898,
+    "exploitability": 0.70371779344949,
+    "strategy_seconds": 1.1773887999988801,
+    "max_action_probability_change_vs_fp32": 0.0,
+    "max_regret_change_vs_fp32": 0.0
+  },
+  "test_access": "Only selected allocations; never used to choose bits."
+}

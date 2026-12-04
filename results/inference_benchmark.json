@@ -1,0 +1,193 @@
+{
+  "backend": "NumPy FP32 CPU (dequantized weights)",
+  "python": "3.12.13",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.5",
+  "rows": [
+    {
+      "bits": [
+        32,
+        32,
+        32
+      ],
+      "batch": 1,
+      "median_ns": 40100.0,
+      "p95_ns": 44705.0,
+      "storage": {
+        "weight_payload_bytes": 24320,
+        "bias_and_scale_bytes": 536,
+        "metadata_bytes": 27,
+        "packed_payload_bytes": 24883,
+        "npz_file_bytes": null,
+        "execution": "fake quantization: FP32 dequantized weights; no memory/speed claim"
+      },
+      "fake_parameter_bytes": 24856,
+      "process_memory": {
+        "working_set_bytes": 211886080,
+        "peak_working_set_bytes": 211886080
+      }
+    },
+    {
+      "bits": [
+        32,
+        32,
+        32
+      ],
+      "batch": 15,
+      "median_ns": 25300.0,
+      "p95_ns": 82510.0,
+      "storage": {
+        "weight_payload_bytes": 24320,
+        "bias_and_scale_bytes": 536,
+        "metadata_bytes": 27,
+        "packed_payload_bytes": 24883,
+        "npz_file_bytes": null,
+        "execution": "fake quantization: FP32 dequantized weights; no memory/speed claim"
+      },
+      "fake_parameter_bytes": 24856,
+      "process_memory": {
+        "working_set_bytes": 211976192,
+        "peak_working_set_bytes": 211976192
+      }
+    },
+    {
+      "bits": [
+        16,
+        16,
+        16
+      ],
+      "batch": 1,
+      "median_ns": 41900.0,
+      "p95_ns": 46614.99999999996,
+      "storage": {
+        "weight_payload_bytes": 12160,
+        "bias_and_scale_bytes": 548,
+        "metadata_bytes": 27,
+        "packed_payload_bytes": 12735,
+        "npz_file_bytes": null,
+        "execution": "fake quantization: FP32 dequantized weights; no memory/speed claim"
+      },
+      "fake_parameter_bytes": 24856,
+      "process_memory": {
+        "working_set_bytes": 213815296,
+        "peak_working_set_bytes": 213815296
+      }
+    },
+    {
+      "bits": [
+        16,
+        16,
+        16
+      ],
+      "batch": 15,
+      "median_ns": 73700.0,
+      "p95_ns": 85424.99999999999,
+      "storage": {
+        "weight_payload_bytes": 12160,
+        "bias_and_scale_bytes": 548,
+        "metadata_bytes": 27,
+        "packed_payload_bytes": 12735,
+        "npz_file_bytes": null,
+        "execution": "fake quantization: FP32 dequantized weights; no memory/speed claim"
+      },
+      "fake_parameter_bytes": 24856,
+      "process_memory": {
+        "working_set_bytes": 213819392,
+        "peak_working_set_bytes": 213819392
+      }
+    },
+    {
+      "bits": [
+        8,
+        8,
+        8
+      ],
+      "batch": 1,
+      "median_ns": 41300.0,
+      "p95_ns": 44824.99999999999,
+      "storage": {
+        "weight_payload_bytes": 6080,
+        "bias_and_scale_bytes": 548,
+        "metadata_bytes": 27,
+        "packed_payload_bytes": 6655,
+        "npz_file_bytes": null,
+        "execution": "fake quantization: FP32 dequantized weights; no memory/speed claim"
+      },
+      "fake_parameter_bytes": 24856,
+      "process_memory": {
+        "working_set_bytes": 213827584,
+        "peak_working_set_bytes": 213827584
+      }
+    },
+    {
+      "bits": [
+        8,
+        8,
+        8
+      ],
+      "batch": 15,
+      "median_ns": 74150.0,
+      "p95_ns": 92074.99999999997,
+      "storage": {
+        "weight_payload_bytes": 6080,
+        "bias_and_scale_bytes": 548,
+        "metadata_bytes": 27,
+        "packed_payload_bytes": 6655,
+        "npz_file_bytes": null,
+        "execution": "fake quantization: FP32 dequantized weights; no memory/speed claim"
+      },
+      "fake_parameter_bytes": 24856,
+      "process_memory": {
+        "working_set_bytes": 213835776,
+        "peak_working_set_bytes": 213835776
+      }
+    },
+    {
+      "bits": [
+        4,
+        4,
+        4
+      ],
+      "batch": 1,
+      "median_ns": 42500.0,
+      "p95_ns": 50069.99999999998,
+      "storage": {
+        "weight_payload_bytes": 3040,
+        "bias_and_scale_bytes": 548,
+        "metadata_bytes": 27,
+        "packed_payload_bytes": 3615,
+        "npz_file_bytes": null,
+        "execution": "fake quantization: FP32 dequantized weights; no memory/speed claim"
+      },
+      "fake_parameter_bytes": 24856,
+      "process_memory": {
+        "working_set_bytes": 213856256,
+        "peak_working_set_bytes": 213856256
+      }
+    },
+    {
+      "bits": [
+        4,
+        4,
+        4
+      ],
+      "batch": 15,
+      "median_ns": 73100.0,
+      "p95_ns": 83829.99999999999,
+      "storage": {
+        "weight_payload_bytes": 3040,
+        "bias_and_scale_bytes": 548,
+        "metadata_bytes": 27,
+        "packed_payload_bytes": 3615,
+        "npz_file_bytes": null,
+        "execution": "fake quantization: FP32 dequantized weights; no memory/speed claim"
+      },
+      "fake_parameter_bytes": 24856,
+      "process_memory": {
+        "working_set_bytes": 213856256,
+        "peak_working_set_bytes": 213856256
+      }
+    }
+  ],
+  "interpretation": "Process memory includes Python, torch, reference/candidate/predictor and allocator caches. It is not isolated model memory. Timing does not benchmark low-bit kernels."
+}
