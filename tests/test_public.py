@@ -74,3 +74,15 @@ def test_zero_boundary_reach_retains_counterfactual_continuation_average():
     solver = CFR(continuation.tree); solver.run(30)
     infos = np.array([key[0] == 0 and key[1] == 0 for key in continuation.tree.keys])
     assert np.all(solver.strategy_sum[infos].sum(axis=1) > 0)
+
+
+def test_subgame_zero_reach_scalar_and_cfv_regrets_match():
+    from leducq.cfr import CFR
+    t = Tree("leduc")
+    continuation = Continuation(cut_states(t)[0], t, t.uniform())
+    continuation.set_ranges(np.array([[0, .2, .8], [.3, .1, .6]]))
+    a, b = CFR(continuation.tree, "ev"), CFR(continuation.tree, "cfv")
+    for _ in range(20):
+        a.step(); b.step()
+        assert np.allclose(a.last_delta, b.last_delta, atol=1e-12)
+        assert np.allclose(a.average_policy(), b.average_policy(), atol=1e-10)

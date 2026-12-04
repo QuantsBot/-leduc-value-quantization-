@@ -16,23 +16,24 @@
     {
       "sample": 0,
       "delta_1000_5000_max_abs": 0.0007665711372126793,
-      "delta_5000_10000_max_abs": 9.58921337775448e-05
+      "delta_5000_10000_max_abs": 9.589213377755867e-05
     },
     {
       "sample": 1,
-      "delta_1000_5000_max_abs": 0.005016641981288629,
-      "delta_5000_10000_max_abs": 0.001680188884207623
+      "delta_1000_5000_max_abs": 0.005016641981289163,
+      "delta_5000_10000_max_abs": 0.0016801888842076784
     },
     {
       "sample": 2,
-      "delta_1000_5000_max_abs": 0.00580470381338638,
-      "delta_5000_10000_max_abs": 0.003352033994523128
+      "delta_1000_5000_max_abs": 0.005804703813385548,
+      "delta_5000_10000_max_abs": 0.0033520339945215874
     }
   ],
   "A_vs_B_mse_on_three_examples": [
-    0.008532986900346836,
-    0.0004347031690109695,
-    0.00040914816126283123
+    0.05877180375055858,
+    0.00043470316901096824,
+    0.000409148161262846
   ],
-  "limitation": "Three convergence checks are diagnostics, not a certificate for all teacher labels."
+  "limitation": "Three convergence checks are diagnostics, not a certificate for all teacher labels.",
+  "diagnostic_revision": "A zero-boundary continuation averaging corrected; fixed B labels unchanged"
 }

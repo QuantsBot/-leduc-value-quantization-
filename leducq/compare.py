@@ -69,6 +69,7 @@ def main():
     _, oracle, _ = solve(tree, fixed, teachers.oracle(tree), args.iterations)
     summary = {"iterations": args.iterations, "oracle": oracle, "seeds": [],
                "teacher": metadata.get("mode", "unknown"), "dataset": args.dataset.as_posix(),
+               "model_directory": args.model_dir.as_posix(),
                "oracle_definition": "Exact B fixed-continuation oracle, even when the neural teacher is A.",
                "precision": "32=FP32;16=INT16;8=INT8;4=INT4",
                "selection_note": "Full-game exploitability is used for selection in the SAME game; no held-out game generalization claim.",

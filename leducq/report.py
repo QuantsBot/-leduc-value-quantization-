@@ -56,7 +56,7 @@ def main():
     (args.directory / "report.md").write_text("\n".join(lines), encoding="utf-8")
     # Training curves come directly from the stored history, not interpolated measurements.
     fig, ax = plt.subplots(figsize=(7, 4))
-    for file in sorted(Path("artifacts/models").glob("*.json")):
+    for file in sorted(Path(summary.get("model_directory", "artifacts/models")).glob("*.json")):
         record = json.loads(file.read_text(encoding="utf-8"))
         ax.plot([x["epoch"] for x in record["history"]], [x["validation_mse"] for x in record["history"]], label=f"seed {record['seed']}")
     ax.set(xlabel="Epoch", ylabel="Validation MSE", title="FP32 MLP validation loss")

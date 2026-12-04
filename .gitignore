@@ -17,3 +17,4 @@ checkpoints/
 *.egg-info/
 .pytest_cache/
 !artifacts/models/*.pth
+!artifacts/models_equilibrium/*.pth

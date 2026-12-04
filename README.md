@@ -4,7 +4,8 @@
 
 ## 現在の状態
 
-実験1〜7の初期パイプラインを実装し、段階ごとに検証・実行中。
+受領した実験1〜7の初期パイプラインを実装し、小規模実行を完了。16テスト成功。
+本実験規模の検証や未受領部分の実装は未完了。
 詳細は[実験記録](docs/progress.md)と[ゲーム仕様](docs/game_specification.md)を参照。
 
 ## 動作確認
@@ -32,9 +33,25 @@ python -m venv .venv
 .venv/Scripts/python.exe -m leducq.compare artifacts/datasets/fixed_1000_seed42.npz --seeds 42 43 44 45 46 --iterations 100
 ```
 
+A（継続ゲームの均衡価値）の少数データによる接続確認は別の出力先を使用する。
+
+```powershell
+.venv/Scripts/python.exe -m leducq.network artifacts/datasets/equilibrium_100_seed42.npz --seeds 42 --output artifacts/models_equilibrium
+.venv/Scripts/python.exe -m leducq.compare artifacts/datasets/equilibrium_100_seed42.npz --seeds 42 --model-dir artifacts/models_equilibrium --iterations 100 --output results/quantization_equilibrium_smoke
+```
+
 保存したデータ・モデルは`artifacts/`、量子化候補の比較は`results/quantization_fixed/`。
 依存バージョンは`requirements-lock.txt`。CPU版PyTorchは公式CPU用indexから取得した。
 実装指示書の受領範囲は7-6の途中までで、それ以降の要件は未受領。
+
+保存済みのCPU依存バージョンを再現する場合：
+
+```powershell
+.venv/Scripts/python.exe -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-lock.txt
+```
+
+結果の概要は[初期結果と限界](docs/initial_findings.md)を参照。
+保存データとモデルのSHA256一覧は`results/manifest.json`に記録する。
 
 ## 実験の順序
 
