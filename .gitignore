@@ -12,3 +12,7 @@ checkpoints/
 *.pth
 *.docx
 *.pdf
+.runtime/
+.cache/
+*.egg-info/
+.pytest_cache/

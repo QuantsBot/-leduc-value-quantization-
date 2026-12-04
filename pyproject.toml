@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leduc-value-quantization"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2,<3", "pandas>=2,<4", "matplotlib>=3.9,<4", "torch>=2.5,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+include = ["leducq*"]

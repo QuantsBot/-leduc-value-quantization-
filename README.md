@@ -4,7 +4,23 @@
 
 ## 現在の状態
 
-実験用リポジトリの準備段階。実験コードの実装・学習・評価は未実施。
+実験1・2のゲーム、CFR、Best Responseを実装。量子化実験は未実施。
+詳細は[実験記録](docs/progress.md)と[ゲーム仕様](docs/game_specification.md)を参照。
+
+## 動作確認
+
+Python 3.12以上の環境で実行する。
+
+```powershell
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -e ".[test]"
+.venv/Scripts/python.exe -m pytest -q
+.venv/Scripts/python.exe -m leducq.baseline --game kuhn --checkpoints 100 1000 5000 10000
+.venv/Scripts/python.exe -m leducq.baseline --game leduc --checkpoints 100 1000 5000 10000
+```
+
+結果は`results/baseline/<game>/`にCSV、グラフ、戦略・CFVのNPZ、環境情報として保存する。
+全ゲーム木を列挙する決定的な実装で、CFR自体には乱数を使用しない。
 
 ## 実験の順序
 
