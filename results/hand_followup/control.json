@@ -1,0 +1,90 @@
+[
+  {
+    "revealed": false,
+    "model": "oracle",
+    "fit_mse": 0.0,
+    "expected_value_p1": -0.09128232395241938,
+    "expected_value_p2": 0.09128232395241938,
+    "best_response_p1": 0.37130696961068654,
+    "best_response_p2": 0.540280366514796,
+    "nash_conv": 0.9115873361254826,
+    "exploitability": 0.4557936680627413
+  },
+  {
+    "revealed": false,
+    "model": "(32, 32, 32)",
+    "fit_mse": 7.76551474357643e-12,
+    "expected_value_p1": -0.09128226375844467,
+    "expected_value_p2": 0.09128226375844467,
+    "best_response_p1": 0.37130021722709494,
+    "best_response_p2": 0.5402828607435439,
+    "nash_conv": 0.9115830779706389,
+    "exploitability": 0.45579153898531943
+  },
+  {
+    "revealed": false,
+    "model": "(16, 16, 8)",
+    "fit_mse": 5.704646644719015e-05,
+    "expected_value_p1": -0.09152802835765202,
+    "expected_value_p2": 0.09152802835765202,
+    "best_response_p1": 0.4286216143328644,
+    "best_response_p2": 0.5168355045741181,
+    "nash_conv": 0.9454571189069825,
+    "exploitability": 0.47272855945349124
+  },
+  {
+    "revealed": false,
+    "model": "(16, 8, 8)",
+    "fit_mse": 0.00014933104941082054,
+    "expected_value_p1": -0.09228415453928618,
+    "expected_value_p2": 0.09228415453928618,
+    "best_response_p1": 0.335324208662941,
+    "best_response_p2": 0.6276933412897252,
+    "nash_conv": 0.9630175499526662,
+    "exploitability": 0.4815087749763331
+  },
+  {
+    "revealed": true,
+    "model": "oracle",
+    "fit_mse": 0.0,
+    "expected_value_p1": 0.08457414892255959,
+    "expected_value_p2": -0.08457414892255959,
+    "best_response_p1": 1.7797166126237411,
+    "best_response_p2": 2.5544863284570827,
+    "nash_conv": 4.334202941080823,
+    "exploitability": 2.1671014705404117
+  },
+  {
+    "revealed": true,
+    "model": "(32, 32, 32)",
+    "fit_mse": 7.76551474357643e-12,
+    "expected_value_p1": 0.08457414515034853,
+    "expected_value_p2": -0.08457414515034853,
+    "best_response_p1": 1.7797166339299575,
+    "best_response_p2": 2.5544863371064332,
+    "nash_conv": 4.33420297103639,
+    "exploitability": 2.167101485518195
+  },
+  {
+    "revealed": true,
+    "model": "(16, 16, 8)",
+    "fit_mse": 5.704646644719015e-05,
+    "expected_value_p1": 0.08459485632300492,
+    "expected_value_p2": -0.08459485632300492,
+    "best_response_p1": 1.7801275774602736,
+    "best_response_p2": 2.555411418295714,
+    "nash_conv": 4.335538995755988,
+    "exploitability": 2.167769497877994
+  },
+  {
+    "revealed": true,
+    "model": "(16, 8, 8)",
+    "fit_mse": 0.00014933104941082054,
+    "expected_value_p1": 0.08463985616430876,
+    "expected_value_p2": -0.08463985616430876,
+    "best_response_p1": 1.7795186318932505,
+    "best_response_p2": 2.555742286515512,
+    "nash_conv": 4.335260918408762,
+    "exploitability": 2.167630459204381
+  }
+]

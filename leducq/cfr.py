@@ -8,7 +8,7 @@ from .games import initial_state
 
 
 class Tree:
-    def __init__(self, game="kuhn", root=None):
+    def __init__(self, game="kuhn", root=None, reveal_ranks=False):
         self.game = game
         states, children, probs, depths, chance = [], [], [], [], []
         def visit(s, depth, cr):
@@ -41,6 +41,8 @@ class Tree:
             self.probs[i, :k] = probs[i]
             if s.player >= 0:
                 key = s.info_key()
+                if reveal_ranks:
+                    key += (s.rank(s.cards[1-s.player]),)
                 if key not in lookup:
                     lookup[key] = len(self.keys)
                     self.keys.append(key); self.actions.append(s.legal_actions()); self.representative.append(i)
