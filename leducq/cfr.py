@@ -52,6 +52,10 @@ class Tree:
         self.terminal = np.flatnonzero(self.player == -2)
         self.utilities = np.zeros((n, 2))
         self.utilities[self.terminal] = [states[i].returns() for i in self.terminal]
+        self.range_factors = np.ones((n, 2))
+        self.leaf_evaluator = None
+        self.cut_groups = []
+        self.active_infos = np.ones(len(self.keys), dtype=bool)
         self.batches = []
         for level in self.levels:
             self.batches.append({p: level[self.player[level] == p] for p in (-1, 0, 1)})
@@ -73,7 +77,8 @@ class Tree:
             ids = batch[-1]
             for a in range(self.children.shape[1]):
                 src = ids[self.valid[ids, a]]
-                reach[self.children[src, a]] = reach[src]
+                child = self.children[src, a]
+                reach[child] = reach[src] * self.range_factors[child]
         return reach
 
     def values(self, policy, mode="ev", reach=None):
@@ -85,12 +90,25 @@ class Tree:
         if mode == "cfv":
             v[self.terminal] *= self.chance[self.terminal, None] * reach[self.terminal, ::-1]
         for batch in reversed(self.batches):
+            if mode == "cfv" and self.leaf_evaluator is not None:
+                # Leaf outputs are aggregated per public state and own rank.
+                # They are distributed across equivalent physical histories so
+                # their sum at every upstream information set is unchanged.
+                for group in self.cut_groups:
+                    ids, rank0, rank1 = group
+                    if len(ids) and ids[0] in batch[0]:
+                        y = self.leaf_evaluator(group, policy, reach)
+                        for p, ranks in enumerate((rank0, rank1)):
+                            counts = np.bincount(ranks, minlength=3)
+                            v[ids, p] = y[p*3+ranks] / counts[ranks]
             ids = batch[-1]
             if len(ids):
                 weight = self.valid[ids] if mode == "cfv" else self.probs[ids]
                 v[ids] = (v[self.children[ids]] * weight[:, :, None]).sum(axis=1)
             for p in (0, 1):
                 ids = batch[p]
+                if mode == "cfv" and self.leaf_evaluator is not None:
+                    ids = ids[~np.isin(ids, self.cut_ids)]
                 if not len(ids):
                     continue
                 q = v[self.children[ids]]
@@ -167,9 +185,10 @@ class CFR:
         self.last_action_cfv = action_cfv
         self.last_cfv = node_cfv
         self.last_delta = (action_cfv-node_cfv[:, None]) * t.mask
+        self.last_delta[~t.active_infos] = 0
         self.regret += self.last_delta  # keep negative cumulative regret
         rep = t.representative
-        self.strategy_sum += policy * reach[rep, t.player[rep], None]
+        self.strategy_sum += policy * reach[rep, t.player[rep], None] * t.active_infos[:, None]
         self.iterations += 1
 
     def run(self, iterations):

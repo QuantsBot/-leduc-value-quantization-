@@ -1,0 +1,22 @@
+{
+  "game": "kuhn",
+  "update": "simultaneous vanilla CFR",
+  "recursion": "unnormalized CFV",
+  "chance": "full traversal of physical-card deals",
+  "seed": null,
+  "seed_note": "Deterministic full-tree CFR; no sampling",
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "nodes": 55,
+  "information_sets": 12,
+  "source_commit": "773443be68de6f2de7b7270e7323076696ab7284",
+  "dirty_source": true,
+  "checkpoints": [
+    100,
+    1000,
+    5000,
+    10000
+  ]
+}
