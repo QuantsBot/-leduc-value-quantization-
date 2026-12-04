@@ -45,6 +45,7 @@ class Continuation:
         ranges = np.asarray(ranges)
         if ranges.shape != (2, 3) or np.any(ranges < 0) or not np.isfinite(ranges).all():
             raise ValueError("Expected two finite nonnegative rank reach vectors")
+        self.tree.has_initial_ranges = True
         for child in self.tree.children[0, self.tree.valid[0]]:
             s = self.tree.states[child]
             self.tree.range_factors[child] = [ranges[p, s.rank(s.cards[p])] for p in (0, 1)]

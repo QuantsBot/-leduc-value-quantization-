@@ -63,3 +63,14 @@ def test_oracle_cfr_updates_match_direct_fixed_continuation():
         direct.step(); oracle.step()
         assert np.allclose(direct.regret, oracle.regret, atol=1e-11)
         assert np.allclose(direct.average_policy(), oracle.average_policy(), atol=1e-10)
+
+
+def test_zero_boundary_reach_retains_counterfactual_continuation_average():
+    from leducq.cfr import CFR
+    t = Tree("leduc")
+    continuation = Continuation(cut_states(t)[0], t, t.uniform())
+    ranges = np.ones((2, 3)); ranges[0, 0] = 0
+    continuation.set_ranges(ranges)
+    solver = CFR(continuation.tree); solver.run(30)
+    infos = np.array([key[0] == 0 and key[1] == 0 for key in continuation.tree.keys])
+    assert np.all(solver.strategy_sum[infos].sum(axis=1) > 0)

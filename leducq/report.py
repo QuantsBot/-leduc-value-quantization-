@@ -35,10 +35,12 @@ def main():
     axes[1].set(xlabel="Packed payload including biases/scales (bytes)", ylabel="Full-game exploitability", title="Storage / strategy tradeoff")
     for ax in axes:
         ax.grid(alpha=.2)
-    fig.suptitle(f"Fixed continuation control B; {summary['iterations']} simultaneous CFR iterations")
+    teacher = summary.get("teacher", "fixed")
+    fig.suptitle(f"Teacher={teacher}; fixed continuation; {summary['iterations']} CFR iterations")
     fig.tight_layout(); fig.savefig(args.directory / "comparison.png", dpi=180); plt.close(fig)
     pd.DataFrame(table).to_csv(args.directory / "selection_comparison.csv", index=False)
-    lines = ["# 固定継続戦略B：初期量子化比較", "",
+    lines = ["# 固定継続戦略で評価する初期量子化比較", "",
+        f"教師値の種類：{teacher}。", "",
         f"各候補のCFR反復回数：{summary['iterations']}。モデルseed数：{len(summary['seeds'])}。", "",
         "同じFP32モデルから64候補を生成し、同じ容量上限で検証MSEとゲーム全体のExploitabilityをそれぞれ最小化した。", "",
         "| seed | 容量上限(byte) | MSEで選択した精度 | 戦略性能で選択した精度 | 前者のExploitability | 後者のExploitability |",
@@ -46,7 +48,7 @@ def main():
     for row in table:
         lines.append(f"| {row['seed']} | {row['budget_bytes']} | {row['mse_bits']} | {row['strategy_bits']} | {row['mse_selected_exploitability']:.6f} | {row['strategy_selected_exploitability']:.6f} |")
     lines += ["", "## 解釈の限界", "",
-        "これは固定継続戦略を使った対照実験Bであり、継続ゲーム均衡を学習する実験Aの結論ではない。",
+        "評価は固定継続戦略。教師値がequilibrium（A）の場合は継続価値の不一致も含む。fixed（B）の結果と混ぜない。",
         "戦略性能による選択と評価は同じゲームを用いるため、後者が良いこと自体は汎化や新手法の有効性の証拠ではない。",
         "異なる精度配分が選択されるかを確認するための列挙であり、十分な反復数・追加条件での再検証が必要。",
         "予測誤差、有限回CFRの誤差、固定継続戦略の制約、量子化誤差を分離して解釈する必要がある。",

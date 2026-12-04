@@ -1,0 +1,4 @@
+seed,budget_bytes,mse_bits,strategy_bits,mse_selected_exploitability,strategy_selected_exploitability,different_bits
+42,3615,4-4-4,4-4-4,1.9313737181283754,1.9313737181283754,False
+42,6655,8-8-8,8-8-8,0.30376397382105236,0.30376397382105236,False
+42,12735,16-16-8,8-16-8,0.45561793804512946,0.26525510456739065,True

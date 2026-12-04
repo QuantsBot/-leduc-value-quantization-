@@ -61,15 +61,22 @@ def main():
     p.add_argument("--policy", type=Path, default=Path("results/baseline/leduc/strategy_10000.npz"))
     args = p.parse_args()
     data = dict(np.load(args.dataset)); val = data["split"] == 1; test = data["split"] == 2
+    metadata_path = args.dataset.with_suffix(".json")
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
     tree = Tree("leduc"); fixed = np.load(args.policy)["average_policy"]
     teachers = Teachers(tree, fixed)
     args.output.mkdir(parents=True, exist_ok=True)
     _, oracle, _ = solve(tree, fixed, teachers.oracle(tree), args.iterations)
     summary = {"iterations": args.iterations, "oracle": oracle, "seeds": [],
-               "teacher": "B: common fixed continuation", "precision": "32=FP32;16=INT16;8=INT8;4=INT4",
+               "teacher": metadata.get("mode", "unknown"), "dataset": args.dataset.as_posix(),
+               "oracle_definition": "Exact B fixed-continuation oracle, even when the neural teacher is A.",
+               "precision": "32=FP32;16=INT16;8=INT8;4=INT4",
                "selection_note": "Full-game exploitability is used for selection in the SAME game; no held-out game generalization claim.",
                "capacity_note": "Budget includes packed weights, FP32 biases/scales and format metadata, excluding NPZ container headers.",
                "limitation": "Initial iteration budget; not evidence of converged strategies or research hypotheses."}
+    fixed_labels = np.array([teachers.value(i, r) for i, r in zip(data["state_ids"], data["ranges"])])
+    summary["teacher_vs_fixed_continuation_mse"] = float(np.mean((fixed_labels-data["y"])**2))
+    summary["teacher_mismatch_note"] = "For A this includes teacher solver error and continuation mismatch; it is not NN prediction error."
     for seed in args.seeds:
         out = args.output / f"seed{seed}"; out.mkdir(exist_ok=True)
         model = load_model(args.model_dir / f"value_network_fp32_seed{seed}.pth")

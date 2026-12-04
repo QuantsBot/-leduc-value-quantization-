@@ -53,6 +53,7 @@ class Tree:
         self.utilities = np.zeros((n, 2))
         self.utilities[self.terminal] = [states[i].returns() for i in self.terminal]
         self.range_factors = np.ones((n, 2))
+        self.has_initial_ranges = False
         self.leaf_evaluator = None
         self.cut_groups = []
         self.active_infos = np.ones(len(self.keys), dtype=bool)
@@ -63,7 +64,7 @@ class Tree:
     def uniform(self):
         return self.mask / self.mask.sum(axis=1, keepdims=True)
 
-    def reach(self, policy, truncate=False):
+    def reach(self, policy, truncate=False, initial_ranges=True):
         reach = np.ones((len(self.states), 2))
         for batch in self.batches:
             for p in (0, 1):
@@ -80,7 +81,7 @@ class Tree:
             for a in range(self.children.shape[1]):
                 src = ids[self.valid[ids, a]]
                 child = self.children[src, a]
-                reach[child] = reach[src] * self.range_factors[child]
+                reach[child] = reach[src] * (self.range_factors[child] if initial_ranges else 1)
         return reach
 
     def values(self, policy, mode="ev", reach=None):
@@ -191,7 +192,11 @@ class CFR:
         self.last_delta[~t.active_infos] = 0
         self.regret += self.last_delta  # keep negative cumulative regret
         rep = t.representative
-        self.strategy_sum += policy * reach[rep, t.player[rep], None] * t.active_infos[:, None]
+        # Initial subgame ranges belong to the boundary condition. Average the
+        # continuation's own behavioral reach so a zero boundary reach does
+        # not erase an otherwise learned counterfactual continuation policy.
+        averaging_reach = t.reach(policy, initial_ranges=False) if t.has_initial_ranges else reach
+        self.strategy_sum += policy * averaging_reach[rep, t.player[rep], None] * t.active_infos[:, None]
         self.iterations += 1
 
     def run(self, iterations):
